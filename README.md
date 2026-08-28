@@ -9,6 +9,7 @@ Skills live under `.opencode/skills/` and are organized by engineering domain. E
 | Skill | Domain | Applicability | Material Requirements |
 | --- | --- | --- | --- |
 | `terraform-state-management` | Infrastructure | Pattern-bound | Terraform, externally managed AWS S3 state bucket, branch-derived Kubernetes deployment model |
+| `project-organization` | Engineering | Cross-project | Software repository; GitHub Actions workflows remain in `.github/workflows/` |
 | `openspec-apply-change` | Workflow | Tool-specific | OpenSpec CLI |
 | `openspec-archive-change` | Workflow | Tool-specific | OpenSpec CLI |
 | `openspec-explore` | Workflow | Tool-specific | OpenSpec CLI |
