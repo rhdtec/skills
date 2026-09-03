@@ -10,6 +10,7 @@ Skills live under `.opencode/skills/` and are organized by engineering domain. E
 | --- | --- | --- | --- |
 | `terraform-state-management` | Infrastructure | Pattern-bound | Terraform, externally managed AWS S3 state bucket, branch-derived Kubernetes deployment model |
 | `clean-backend-architecture` | Engineering | Pattern-bound | Backend that adopts the defined domain-centered dependency boundaries and Composition Root |
+| `ionic-vue-mobile-architecture` | Engineering | Pattern-bound | Ionic Vue 3, TypeScript, and Composition API with `<script setup>` |
 | `project-organization` | Engineering | Cross-project | Software repository; GitHub Actions workflows remain in `.github/workflows/` |
 | `rest-api-conventions` | Engineering | Cross-project | Resource-oriented HTTP API documented with OpenAPI; excludes GraphQL, RPC, streaming, asynchronous-operation resources, and HTTP cache policy |
 | `openspec-apply-change` | Workflow | Tool-specific | OpenSpec CLI |
