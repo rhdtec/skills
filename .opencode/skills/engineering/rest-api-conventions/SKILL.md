@@ -90,6 +90,32 @@ GET /v1/purchase-orders?page[number]=1&page[size]=20&filter[status]=draft&sort=-
 
 Reject malformed or invalid query parameters with `400` and identify the parameter in `source.parameter`.
 
+## Convenience Endpoints
+
+Convenience endpoints are read-only `GET` routes that resolve a resource from request context or expose a stable named domain view. They MUST NOT introduce a new response envelope, mutation alias, or alternative to canonical resource URLs.
+
+- A convenience endpoint that returns one resource MUST return the direct resource representation and follow the individual-resource GET contract, including a strong ETag.
+- A convenience endpoint that returns a collection MUST return the standard `items` and `page` representation and follow every collection-query requirement, including pagination, documented filters and sorting, query validation, and deterministic ordering.
+- Creation, PATCH, and DELETE MUST use canonical resource URLs, not convenience endpoints.
+
+Use a named collection convenience endpoint only when it expresses a stable, documented domain view whose membership cannot be represented by a trivial canonical-collection query. Do not create one as an alias for a single `filter[attribute]` value, sort order, or other simple collection subset.
+
+The endpoint documentation MUST define the view's membership rule, authentication and authorization expectations, and permitted supplemental query parameters. Those parameters MAY narrow or order the predefined view, but MUST NOT redefine its membership.
+
+Examples:
+
+```http
+GET /v1/users/me
+```
+
+This resolves the authenticated caller's user resource. It MUST document its authentication and authorization requirements, return the direct user representation, and include the strong ETag required for an individual resource GET.
+
+```http
+GET /v1/expense-requests/pending?page[number]=1&page[size]=20&filter[costCenter]=engineering&sort=-createdAt
+```
+
+This is appropriate only when `pending` means a caller-specific operational view, such as expense requests that require an action from the authenticated caller based on workflow state, assignment, and authorization. It MUST NOT mean only `filter[status]=pending`; use the canonical collection filter in that case. Its response MUST contain `items` and `page`, and its documented filters and sorting MUST only narrow or order the pending view with deterministic ordering, including `id` as a tie-breaker.
+
 ## Creation And Idempotency
 
 Create resources with POST to the collection URL. The payload MUST include a client-generated UUID `id`, and every POST request MUST include an `Idempotency-Key` header containing a UUID.
