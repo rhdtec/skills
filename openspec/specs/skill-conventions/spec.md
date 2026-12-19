@@ -7,7 +7,7 @@ Define a consistent, discoverable contract for authoring and safely selecting Op
 ## Requirements
 
 ### Requirement: Skills are organized by engineering domain
-The repository SHALL organize skills below `.opencode/skills/` by their engineering domain. Applicability classification SHALL NOT be represented as the top-level directory structure.
+The repository SHALL organize skills below `skills/` by their engineering domain. Applicability classification SHALL NOT be represented as the top-level directory structure.
 
 #### Scenario: Adding a pattern-bound infrastructure skill
 - **WHEN** a contributor adds a Terraform skill that follows a team deployment pattern

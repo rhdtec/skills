@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide defines the minimum conventions for skills maintained in this private team repository.
+This guide defines the minimum conventions for skills maintained in this public team repository.
 
 ## Placement
 
