@@ -6,9 +6,13 @@ This guide defines the minimum conventions for skills maintained in this public 
 
 ## Placement
 
-Place each skill below `.opencode/skills/<domain>/<skill-name>/SKILL.md`. Choose the domain based on the engineering work the skill supports, such as `infrastructure`, `engineering`, or `workflow`.
+Place each published catalog skill at `skills/<skill-id>/SKILL.md` and list it in `skills/index.json`. The index entry's `name` must match the directory name, and its `files` array must include `SKILL.md` and every supporting file the skill needs. Keep file paths relative to the skill directory.
 
-Do not organize skills by how broadly they apply. Applicability is an attribute of a skill, not a domain.
+Represent engineering domain as a classification in the README catalog, not as another directory level. Do not organize skills by how broadly they apply; applicability is skill metadata, not a domain.
+
+Skills under `.agents/skills/` are repository-local tooling and are not part of the remote catalog unless they are deliberately added to `skills/index.json`.
+
+Increment an entry's `version` in `skills/index.json` whenever any file listed for that skill changes. OpenCode uses the version to refresh its cached copy.
 
 ## Required Frontmatter
 

@@ -1,8 +1,8 @@
 # Team Skills
 
-An internal catalog of reusable OpenCode skills for software engineering workflows.
+A public catalog of reusable OpenCode skills for software engineering workflows.
 
-Skills live under `skills/` and are organized by engineering domain. Each skill declares its applicability so users can determine whether its operating assumptions match their project before relying on it.
+Published skills live at `skills/<skill-id>/SKILL.md` and are listed in `skills/index.json`. The domain shown in the catalog is a classification, not a directory level. Each skill declares its applicability so users can determine whether its operating assumptions match their project before relying on it.
 
 ## Skill Catalog
 
@@ -13,6 +13,21 @@ Skills live under `skills/` and are organized by engineering domain. Each skill 
 | `ionic-vue-mobile-architecture` | Engineering | Pattern-bound | Ionic Vue 3, TypeScript, and Composition API with `<script setup>` |
 | `project-organization` | Engineering | Cross-project | Software repository; GitHub Actions workflows remain in `.github/workflows/` |
 | `rest-api-conventions` | Engineering | Cross-project | Resource-oriented HTTP API documented with OpenAPI; excludes GraphQL, RPC, streaming, asynchronous-operation resources, and HTTP cache policy |
+
+## Using the remote catalog
+
+Add the catalog base URL to the `skills` array in your OpenCode `opencode.json` configuration (project or user configuration):
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "https://raw.githubusercontent.com/rhdtec/skills/main/skills/"
+  ]
+}
+```
+
+OpenCode fetches `index.json` from that base URL. For each entry, it downloads the listed files from `<base-url>/<skill-name>/<file>`, for example `.../skills/rest-api-conventions/SKILL.md`. When a published skill file changes, increment that entry's `version` in `skills/index.json` so OpenCode refreshes its cached copy.
 
 ## Applicability
 
