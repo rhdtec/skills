@@ -13,6 +13,7 @@ Published skills live at `skills/<skill-id>/SKILL.md` and are listed in `skills/
 | `ionic-vue-mobile-architecture` | Engineering | Pattern-bound | Ionic Vue 3, TypeScript, and Composition API with `<script setup>` |
 | `project-organization` | Engineering | Cross-project | Software repository; GitHub Actions workflows remain in `.github/workflows/` |
 | `rest-api-conventions` | Engineering | Cross-project | Resource-oriented HTTP API documented with OpenAPI; excludes GraphQL, RPC, streaming, asynchronous-operation resources, and HTTP cache policy |
+| `technical-refinement` | Engineering | Tool-specific | GitHub Projects, accessible feature and relevant repository context; GitHub writes require appropriate permissions |
 
 ## Using the remote catalog
 

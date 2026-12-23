@@ -29,6 +29,13 @@
       ]
     },
     {
+      "name": "technical-refinement",
+      "version": "1",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "name": "terraform-state-management",
       "version": "1",
       "files": [
