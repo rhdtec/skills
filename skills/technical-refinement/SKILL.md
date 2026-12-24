@@ -29,7 +29,11 @@ Do not use this workflow for features tracked outside GitHub Projects or when th
 
 Propose issues of GitHub issue type **Task**, sized for independent delivery where practical. Assign work with a direct code-repository impact to that repository. Assign work with no direct code-repository relationship to the planning repository containing the feature. For example, an app change belongs to the app repository; a cross-team planning activity without a code owner belongs to the feature repository.
 
-Give every draft task a stable local identifier and include:
+Give every draft task a stable local identifier. Use an explicit feature code found in the feature title or established project convention when present, and prefix task titles with `[<feature-code>-Tnn]` (for example, `[F01-T01]`). If the feature has no explicit code, prefix titles with `[Tnn]` (for example, `[T01]`); do not treat the GitHub issue number as a feature code. Use a zero-padded sequence with at least two digits.
+
+Assign task numbers in a deterministic topological order, placing prerequisites before dependent tasks. Numbers suggest execution order only: the dependency graph is authoritative, and tasks with no dependency path between them may run in parallel even when their identifiers differ.
+
+Include:
 
 - Title, objective, and target repository.
 - Scope and relevant feature, evidence, and repository context, with links where available.
@@ -55,10 +59,17 @@ Ask for explicit approval of that plan and wait. Do not create or modify issues,
 
 ## Publish And Verify
 
-After approval, use the GitHub tools available in the environment. Verify the available Task issue type, target repository and project permissions, feature associations, and dependency operations rather than assuming support. If a required operation or permission is unavailable, report it and request guidance; never silently replace the Task type or a required link with an alternative.
+After approval, use the GitHub tools available in the environment. Verify the available Task issue type, target repository and project permissions, native parent-child sub-issue support for each feature/task repository pair, and dependency operations rather than assuming support. If a required operation or permission is unavailable, report it and request guidance; never silently replace the Task type or a required native relationship with a textual reference or alternative.
 
 1. Reconcile the approved plan with existing feature-linked and project issues before creating anything. Identify likely duplicates and ask the user to resolve uncertainty; on retry, reuse confirmed existing issues rather than creating them again.
 2. Create each approved issue with type **Task** in its approved repository and include the approved task context, acceptance criteria, feature reference, and dependencies. Keep a mapping from draft identifiers to created issue links. Do not create an unapproved substitute if the Task type is unavailable.
-3. Associate each issue with the source feature, add every issue to the selected GitHub Project regardless of repository, and record the approved dependency relationships using supported GitHub operations. Do not treat a textual mention as proof of a native relationship.
-4. Check the result of each operation. Report each issue link, repository, issue type, feature association, project membership, and dependency outcome. If an issue was created but a later operation failed, explicitly report both the created issue and the failure; do not claim the plan is complete.
+3. Associate each issue with the source feature using a native parent-child sub-issue relationship, add every issue to the selected GitHub Project regardless of repository, and record the approved dependency relationships using supported GitHub operations. Do not treat a textual mention as proof of the native parent-child relationship.
+4. Check the result of each operation and verify that the native parent-child relationship persisted. Report each issue link, repository, issue type, feature association, project membership, and dependency outcome. If an issue was created but a later operation failed, explicitly report both the created issue and the failure; do not claim the plan is complete.
 5. For partial results, preserve the issue mapping and identify missing operations for a safe retry. Recheck existing issues and links before retrying. Request guidance when a required relationship cannot be expressed; never recreate a task merely because its project addition or link failed.
+6. Before declaring publication complete, re-read every created issue and compare its persisted state with the approved plan and target repository/project conventions. For each task, verify:
+   - Issue type is **Task**, title and task identifier match the approved plan, and repository is correct.
+   - The description includes the approved objective, scope, relevant feature and repository context/evidence, acceptance criteria, exclusions where relevant, dependencies, and owning-repository OpenSpec handoff.
+   - Every required repository or project field and metadata value is set as approved. Discover required fields and allowed values from the actual conventions; do not assume labels, assignees, priority, iteration, or milestone are universally required, and do not invent values.
+   - The native parent-child sub-issue relationship to the feature exists, the issue is in the selected project, and approved dependencies are recorded where supported.
+
+   Report the result of each check with the issue link. If a required value or relationship is missing or cannot be verified, identify it, request guidance when needed, and do not claim full completion.
